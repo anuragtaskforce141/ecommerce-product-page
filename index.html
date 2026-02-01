@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-commerce Products</title>
+    <style>
+        .container { max-width: 1200px; margin: 20px auto; padding: 20px; }
+        .controls { margin-bottom: 20px; }
+        select { padding: 8px; margin-right: 10px; }
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .price { font-weight: bold; color: green; }
+        .rating { color: gold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="controls">
+            <select id="sortSelect">
+                <option value="name-asc">Name A-Z</option>
+                <option value="name-desc">Name Z-A</option>
+                <option value="price-asc">Price Low-High</option>
+                <option value="price-desc">Price High-Low</option>
+                <option value="rating-asc">Rating Low-High</option>
+                <option value="rating-desc">Rating High-Low</option>
+            </select>
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Books">Books</option>
+                <option value="Sports">Sports</option>
+            </select>
+            <button onclick="renderProducts()">Apply</button>
+        </div>
+        <div id="products" class="products"></div>
+    </div>
+<script>
+const products = [
+    {name: "iPhone 15", price: 79900, rating: 4.8, category: "Electronics"},
+    {name: "Samsung TV", price: 45000, rating: 4.2, category: "Electronics"},
+    {name: "T-shirt", price: 499, rating: 4.5, category: "Clothing"},
+    {name: "Jeans", price: 1599, rating: 4.3, category: "Clothing"},
+    {name: "Python Book", price: 599, rating: 4.7, category: "Books"},
+    {name: "Laptop Dell", price: 65000, rating: 4.4, category: "Electronics"},
+    {name: "Headphones", price: 2999, rating: 4.1, category: "Electronics"},
+    {name: "Sneakers", price: 2499, rating: 4.6, category: "Sports"},
+    {name: "Yoga Mat", price: 799, rating: 4.0, category: "Sports"},
+    {name: "JavaScript Book", price: 699, rating: 4.9, category: "Books"}
+  
+];
+
+function renderProducts() {
+    let data = [...products]; 
+    
+    const category = document.getElementById('categoryFilter').value;
+    if (category !== 'all') {
+        data = data.filter(p => p.category === category);
+    }
+    
+    const sortType = document.getElementById('sortSelect').value;
+    data.sort((a, b) => {
+        if (sortType === 'name-asc') return a.name.localeCompare(b.name);
+        if (sortType === 'name-desc') return b.name.localeCompare(a.name);
+        if (sortType === 'price-asc') return a.price - b.price;
+        if (sortType === 'price-desc') return b.price - a.price;
+        if (sortType === 'rating-asc') return a.rating - b.rating;
+        if (sortType === 'rating-desc') return b.rating - a.rating;
+    });
+    
+    const container = document.getElementById('products');
+    container.innerHTML = '';
+    data.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <h3>${product.name}</h3>
+            <p class="price">₹${product.price}</p>
+            <p class="rating">★ ${product.rating}</p>
+            <span>${product.category}</span>
+        `;
+        container.appendChild(card);
+    });
+}
+renderProducts();
+</script>
+</body>
+</html>
